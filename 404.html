@@ -18,7 +18,7 @@ var base = LINKS[p[0]], destino = null;
 if (base) {
   if (p[0] === "adm") destino = base;
   else if (p[1] && /^\d+$/.test(p[1])) destino = base + "?loja=" + p[1];
-  else if (!p[1]) destino = base + "?p=painel";
+  else if (!p[1]) { var lj = (location.search.match(/[?&]loja=(\d+)/) || [])[1]; destino = base + (lj ? "?loja=" + lj : "?p=painel"); }
 }
 if (destino) location.replace(destino);
 </script>
