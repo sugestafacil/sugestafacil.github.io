@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sugestão Fácil</title>
+<meta name="robots" content="noindex">
+<script>
+// Sugestão Fácil — links curtos. Para um cliente novo, acrescente uma linha em LINKS.
+var LINKS = {
+  "adm": "https://script.google.com/macros/s/AKfycbwp9S3HxMU63Sn1oFFbS3Jrv_oRTtf8s93hiNyX2vEgkUzclXgE01H6XqIEpLEHYR82/exec",
+  "feliperibes": "https://script.google.com/macros/s/AKfycbxs9VhXlLCFOorEApK2aI7enSkixVqVwZQaXre6vT_Ic5I6LxDSsDvEhC-RBLDH5G_V/exec"
+};
+// /cliente        -> painel do dono
+// /cliente/N      -> tela de avaliação da loja N (QR Code)
+var p = location.pathname.toLowerCase().replace(/^\/+|\/+$/g, "").split("/");
+var base = LINKS[p[0]], destino = null;
+if (base) {
+  if (p[0] === "adm") destino = base;
+  else if (p[1] && /^\d+$/.test(p[1])) destino = base + "?loja=" + p[1];
+  else if (!p[1]) destino = base + "?p=painel";
+}
+if (destino) location.replace(destino);
+</script>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:80px 24px;color:#2B211B;background:#FBF7F2}</style>
+</head>
+<body>
+<div style="font-size:48px">💡</div>
+<h2>Sugestão Fácil</h2>
+<p style="color:#8A7B70">Link não encontrado.</p>
+</body>
+</html>
